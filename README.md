@@ -2,7 +2,7 @@
 
 Gói này nối **notebook `o365face_v2.ipynb`** (đo đạc, chọn cấu hình, xuất dữ liệu gốc) với **vận hành thực tế**:
 đăng ký thêm mặt, sửa thông tin, hiệu chỉnh độ chính xác, chạy điểm danh bằng camera và gửi kết quả về **portal CLB** (`https://portal.o365hust.club`).
-Không có giao diện đồ hoạ: mọi thứ là dòng lệnh + một dịch vụ chạy nền.
+Có **giao diện đồ hoạ** để quản lý thành viên và đăng ký mặt không cần terminal (`python gui.py` hoặc `scripts\start_gui.bat` — xem [docs/GUI.md](docs/GUI.md)); phần điểm danh vẫn là một dịch vụ chạy nền và mọi thứ vẫn dùng được bằng dòng lệnh.
 
 > **Đã kiểm chứng gì?** Toàn bộ code đã được chạy thử trong sandbox: notebook v2 chạy hết (Mục 1–19) trên bộ ảnh mặt công khai gồm 9 người; `import-seed`, đăng ký, chặn trùng người, hiệu chỉnh, service phát lại ảnh, đồng bộ với portal giả (retry/409/422/401/mất mạng), và 12 unit test (`python -m unittest tests.test_core -v`).
 > **Chưa kiểm chứng:** camera thật, đăng ký bằng webcam có hướng dẫn tư thế (`capture`) trên phần cứng, **API portal thật** (không công khai — xem §7), và độ chính xác trên dữ liệu thật của CLB. Ngưỡng/độ chính xác phải đo lại bằng camera điểm danh thật (§5.3).
@@ -105,6 +105,8 @@ python manage.py bench --image khung_camera.jpg --providers cpu,cuda -n 30     #
 
 ---
 ## 3. Quy trình hằng ngày
+
+> **Không muốn gõ lệnh?** Mọi bước ở §3.1–3.5 làm được bằng chuột trong `python gui.py` (tab *Thành viên*, *Đăng ký mặt*, *Nhập ảnh*, *Bảo trì*) — xem [docs/GUI.md](docs/GUI.md). Dùng song song với CLI và service đang chạy đều an toàn.
 
 > Khoá thành viên là **MSSV** (8–10 chữ số). Tên/ban chỉ là thông tin hiển thị.
 
@@ -365,6 +367,7 @@ manage.py import-seed | reembed | rebuild-gallery
 manage.py calibrate loo|probes DIR [--far 0.01] [--apply]
 manage.py sync-members | sync-events | export-csv | backup | doctor | bench | fetch-models
 manage.py --provider cuda|directml|auto <lệnh>          (chạy bằng GPU, xem §2.1)
+gui.py                                                    (giao diện quản trị: thành viên, đăng ký mặt, nhập ảnh, thử nhận diện, bảo trì)
 attendance_service.py [--show] [--offline] [--source X] [--session-id ID] [--pilot-dir D] [--camera N] [--provider cuda]
 ```
 
